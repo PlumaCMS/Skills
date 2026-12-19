@@ -1,5 +1,5 @@
 ---
-name: lwcms
+name: pluma
 description: Work on a Pluma CMS site (flat-file site with site.json, content/ HTML bodies, public/assets, the `pluma` CLI). Use when asked to add or edit pages, posts, collections, docs or knowledge bases, taxonomy terms, navigation, widgets, forms, redirects or analytics, to validate, preview, build or deploy such a site, or when a directory has a site.json with specVersion.
 ---
 
@@ -22,19 +22,19 @@ IDs (`SOT-3`, `COL-9`, ...) that name the spec rule that was broken.
 Specs live in the PlumaSpec repository (commonly `~/www/PlumaSpec`, GitHub `PlumaCMS/spec`): `spec/*.md` for rules and
 `schemas/*.json` for fields. This skill is a map, not a copy. When a detail matters, read the file:
 
-| Topic | File |
-| ----- | ---- |
-| One source of truth, all rules start here | `spec/SPEC.md` |
-| Layout of a site, bodies, assets, analytics | `spec/CONTENT-SPEC.md` |
-| Blog and docs collections, topics listing, byline | `spec/COLLECTION-SPEC.md` |
-| Categories, tags, custom taxonomies | `spec/TAXONOMY-SPEC.md` |
-| Header, footer, hero, banner, sections, widgets | `spec/LAYOUT-SPEC.md` |
-| Forms (`pluma-form`) | `spec/COMPONENT-SPEC.md` |
-| Class names, themes | `spec/CLASS-SPEC.md`, `spec/THEME-SPEC.md` (see the `lwcms-style` skill) |
-| Redirects, sitemap, robots | `spec/ROUTING-SPEC.md`, `spec/SEO-SPEC.md` |
-| Secrets and `.env` | `spec/ENV-SPEC.md`, `spec/SECURITY-SPEC.md` |
-| Engines, deployment | `spec/ENGINE-SPEC.md` |
-| Field definitions | `schemas/site.schema.json`, `schemas/page.schema.json` |
+| Topic                                             | File                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------ |
+| One source of truth, all rules start here         | `spec/SPEC.md`                                                           |
+| Layout of a site, bodies, assets, analytics       | `spec/CONTENT-SPEC.md`                                                   |
+| Blog and docs collections, topics listing, byline | `spec/COLLECTION-SPEC.md`                                                |
+| Categories, tags, custom taxonomies               | `spec/TAXONOMY-SPEC.md`                                                  |
+| Header, footer, hero, banner, sections, widgets   | `spec/LAYOUT-SPEC.md`                                                    |
+| Forms (`pluma-form`)                              | `spec/COMPONENT-SPEC.md`                                                 |
+| Class names, themes                               | `spec/CLASS-SPEC.md`, `spec/THEME-SPEC.md` (see the `pluma-style` skill) |
+| Redirects, sitemap, robots                        | `spec/ROUTING-SPEC.md`, `spec/SEO-SPEC.md`                               |
+| Secrets and `.env`                                | `spec/ENV-SPEC.md`, `spec/SECURITY-SPEC.md`                              |
+| Engines, deployment                               | `spec/ENGINE-SPEC.md`                                                    |
+| Field definitions                                 | `schemas/site.schema.json`, `schemas/page.schema.json`                   |
 
 ## Rules that are easy to break
 
@@ -72,13 +72,13 @@ changes no site.
 
 ## `site.json` keys that get confused
 
-| Key | Is | Not |
-| --- | -- | --- |
-| `footer` | A **list** of link groups: `[{ "label": "Company", "links": [{ "href": "/about/" }] }]` | Footer settings |
-| `footerOptions` | `{ "scrollTop": true, "class": "...", "extra": "content/footer/extra.html" }` | |
-| `header` | `{ "fixed", "brand", "extra", "class", "menuClass", "linkClass", "id" }` | |
-| `widgets.footer` | Widget blocks shown in the footer | `footer` |
-| `taxonomies` | Where each term's label is declared, once: `{ "tag": { "title": "Tags", "terms": { "go-to-market": "Go-to-Market" } } }` | The article's list |
+| Key              | Is                                                                                                                       | Not                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `footer`         | A **list** of link groups: `[{ "label": "Company", "links": [{ "href": "/about/" }] }]`                                  | Footer settings    |
+| `footerOptions`  | `{ "scrollTop": true, "class": "...", "extra": "content/footer/extra.html" }`                                            |                    |
+| `header`         | `{ "fixed", "brand", "extra", "class", "menuClass", "linkClass", "id" }`                                                 |                    |
+| `widgets.footer` | Widget blocks shown in the footer                                                                                        | `footer`           |
+| `taxonomies`     | Where each term's label is declared, once: `{ "tag": { "title": "Tags", "terms": { "go-to-market": "Go-to-Market" } } }` | The article's list |
 
 A file named in `site.json` must exist. Check `schemas/site.schema.json` before writing a key you are unsure of.
 
@@ -105,7 +105,7 @@ pluma docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [
 pluma validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
 pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output>      # run by a registered engine
 pluma generate sitemap|robots [--site .]   # only for static hosting; the PHP engine serves both live
-pluma migrate ...                          # see the lwcms-migrate skill
+pluma migrate ...                          # see the pluma-migrate skill
 ```
 
 Prefer `pluma create ...`: it never overwrites files, refuses a taken URL, declares terms, and keeps JSON key order and
@@ -116,16 +116,16 @@ binary is stale: reinstall.
 
 ## Where things go
 
-| Thing | Place |
-| ----- | ----- |
-| Site values, pages, taxonomies, collections, widgets, forms, redirects, navigation | `site.json` |
-| Page body | `content/pages/<slug>.html`, listed under `pages` with `source` |
-| Hero (own markup, exactly one `h1`) | `content/heroes/<slug>.html`, page `hero` |
-| Header brand / extra, footer extra, widget bodies | `content/header/`, `content/footer/`, `content/widgets/` |
-| Collection articles | `content/<collection>/index.json` (metadata by slug) plus body files |
-| Images, fonts, files, CSS, JS | `public/assets/` |
-| Site's own CSS / JS | `public/assets/theme/custom.css`, `public/assets/js/custom.js` |
-| Secrets, per-machine values | `.env` (see `.env.example`) |
+| Thing                                                                              | Place                                                                |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Site values, pages, taxonomies, collections, widgets, forms, redirects, navigation | `site.json`                                                          |
+| Page body                                                                          | `content/pages/<slug>.html`, listed under `pages` with `source`      |
+| Hero (own markup, exactly one `h1`)                                                | `content/heroes/<slug>.html`, page `hero`                            |
+| Header brand / extra, footer extra, widget bodies                                  | `content/header/`, `content/footer/`, `content/widgets/`             |
+| Collection articles                                                                | `content/<collection>/index.json` (metadata by slug) plus body files |
+| Images, fonts, files, CSS, JS                                                      | `public/assets/`                                                     |
+| Site's own CSS / JS                                                                | `public/assets/theme/custom.css`, `public/assets/js/custom.js`       |
+| Secrets, per-machine values                                                        | `.env` (see `.env.example`)                                          |
 
 ## Recipes
 
@@ -140,11 +140,13 @@ Active state is derived (`aria-current="page"`); never store it.
 `published`. `modified` is the "updated" date; do not invent another field.
 
 **Docs / knowledge base**:
+
 ```bash
 pluma create collection knowledge-base --layout docs --group-by topic --taxonomy topic=Topics --listing topics
 pluma create term "Getting Started" --taxonomy topic
 pluma create post "How to start" --collection knowledge-base --term "topic=Getting Started"
 ```
+
 Docs articles need `order` (gaps of 10 are left so one can be slotted between). Docs have a sidebar with a title filter and a link home
 (`a.collection-home`). `listing: "topics"` shows one block per topic, `perTopic` articles each, then a "View all" link. A docs collection is not
 paginated and its widget areas must be `position: "side"`. A collection's `path` must not be in `pages`: to rebuild a static page as a collection, remove the page first.

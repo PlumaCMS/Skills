@@ -6,8 +6,8 @@ engines. They are written for Claude Code and follow the `SKILL.md` format.
 | Skill | Use it to |
 | ----- | --------- |
 | [`lwcms`](skills/lwcms/SKILL.md) | Create and edit pages, posts, collections, docs, terms, widgets, forms; validate, preview, build, deploy |
-| [`lwcms-style`](skills/lwcms-style/SKILL.md) | Style and theme a site: tokens, `custom.css`, class names, dark mode, responsive, forms |
-| [`lwcms-migrate`](skills/lwcms-migrate/SKILL.md) | Move an old PHP site to Pluma CMS and clean up what the migrator cannot do |
+| [`pluma-style`](skills/pluma-style/SKILL.md) | Style and theme a site: tokens, `custom.css`, class names, dark mode, responsive, forms |
+| [`pluma-migrate`](skills/pluma-migrate/SKILL.md) | Move an old PHP site to Pluma CMS and clean up what the migrator cannot do |
 
 ## Install
 
@@ -21,7 +21,7 @@ Or link the skills so every project sees them:
 
 ```bash
 mkdir -p ~/.claude/skills
-for s in lwcms lwcms-style lwcms-migrate; do ln -s /path/to/PlumaSkills/skills/$s ~/.claude/skills/$s; done
+for s in lwcms pluma-style pluma-migrate; do ln -s /path/to/PlumaSkills/skills/$s ~/.claude/skills/$s; done
 ```
 
 ## How these relate to the specification
@@ -34,7 +34,7 @@ When the specification changes, check these files:
 
 - a new or changed rule an agent could easily break: `lwcms` ("Rules that are easy to break")
 - new commands or flags: `lwcms` ("Commands")
-- new classes or theme rules: `lwcms-style`
-- a change in what `pluma migrate` does: `lwcms-migrate`
+- new classes or theme rules: `pluma-style`
+- a change in what `pluma migrate` does: `pluma-migrate`
 
 Keep each skill short. Link to a spec file instead of restating it.

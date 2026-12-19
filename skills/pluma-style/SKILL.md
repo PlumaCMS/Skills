@@ -1,5 +1,5 @@
 ---
-name: lwcms-style
+name: pluma-style
 description: Style or theme a Pluma CMS website with CSS. Use when asked to change how a Pluma CMS site looks (colors, fonts, spacing, layout, header, hero, blog or docs pages, forms, dark mode, mobile), to write custom.css, to override or build a theme, or to fix a visual problem on a site that has site.json and public/assets/theme.
 ---
 
