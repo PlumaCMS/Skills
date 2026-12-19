@@ -1,13 +1,13 @@
-# LW CMS Skills
+# Pluma CMS Skills
 
-Agent skills for working with [LW CMS](https://github.com/DevShedLabs/lwcms-spec): the flat-file website standard, its `lw` command line tool and its
+Agent skills for working with [Pluma CMS](https://github.com/DevShedLabs/lwcms-spec): the flat-file website standard, its `lw` command line tool and its
 engines. They are written for Claude Code and follow the `SKILL.md` format.
 
 | Skill | Use it to |
 | ----- | --------- |
 | [`lwcms`](skills/lwcms/SKILL.md) | Create and edit pages, posts, collections, docs, terms, widgets, forms; validate, preview, build, deploy |
 | [`lwcms-style`](skills/lwcms-style/SKILL.md) | Style and theme a site: tokens, `custom.css`, class names, dark mode, responsive, forms |
-| [`lwcms-migrate`](skills/lwcms-migrate/SKILL.md) | Move an old PHP site to LW CMS and clean up what the migrator cannot do |
+| [`lwcms-migrate`](skills/lwcms-migrate/SKILL.md) | Move an old PHP site to Pluma CMS and clean up what the migrator cannot do |
 
 ## Install
 
@@ -28,7 +28,7 @@ for s in lwcms lwcms-style lwcms-migrate; do ln -s /path/to/LWCMS-Skills/skills/
 
 The skills are **maps, not copies**. The authority is the specification repository (`spec/*.md` for rules, `schemas/*.json` for fields) and
 `lw validate`, which names the rule that a site breaks. The skills keep only what an agent must not get wrong, the common recipes, and where to
-read more. This follows LW CMS's own first rule: a fact is written in one place.
+read more. This follows Pluma CMS's own first rule: a fact is written in one place.
 
 When the specification changes, check these files:
 

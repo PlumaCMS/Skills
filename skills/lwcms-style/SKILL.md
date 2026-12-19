@@ -1,9 +1,9 @@
 ---
 name: lwcms-style
-description: Style or theme an LW CMS website with CSS. Use when asked to change how an LW CMS site looks (colors, fonts, spacing, layout, header, hero, blog or docs pages, forms, dark mode, mobile), to write custom.css, to override or build a theme, or to fix a visual problem on a site that has site.json and public/assets/theme.
+description: Style or theme an Pluma CMS website with CSS. Use when asked to change how an Pluma CMS site looks (colors, fonts, spacing, layout, header, hero, blog or docs pages, forms, dark mode, mobile), to write custom.css, to override or build a theme, or to fix a visual problem on a site that has site.json and public/assets/theme.
 ---
 
-# Styling an LW CMS site
+# Styling an Pluma CMS site
 
 **A theme is CSS. It must not require changes to markup.** The engine writes fixed, standard HTML; you restyle it with the classes in
 `spec/CLASS-SPEC.md` and the tokens in `spec/THEME-SPEC.md` (in the LWCMS spec repository, commonly `~/www/LWCMS`). Read the

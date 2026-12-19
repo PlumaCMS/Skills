@@ -1,11 +1,11 @@
 ---
 name: lwcms
-description: Work on an LW CMS site (flat-file site with site.json, content/ HTML bodies, public/assets, the `lw` CLI). Use when asked to add or edit pages, posts, collections, docs or knowledge bases, taxonomy terms, navigation, widgets, forms, redirects or analytics, to validate, preview, build or deploy such a site, or when a directory has a site.json with specVersion.
+description: Work on an Pluma CMS site (flat-file site with site.json, content/ HTML bodies, public/assets, the `lw` CLI). Use when asked to add or edit pages, posts, collections, docs or knowledge bases, taxonomy terms, navigation, widgets, forms, redirects or analytics, to validate, preview, build or deploy such a site, or when a directory has a site.json with specVersion.
 ---
 
-# Working on an LW CMS site
+# Working on an Pluma CMS site
 
-LW CMS is a language-agnostic standard for flat-file sites: **metadata in JSON, content in HTML, design in CSS**.
+Pluma CMS is a language-agnostic standard for flat-file sites: **metadata in JSON, content in HTML, design in CSS**.
 No database. The site names no engine in its content; an engine (reference: PHP) renders it. The `lw` CLI creates,
 validates and runs sites.
 

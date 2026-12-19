@@ -1,11 +1,11 @@
 ---
 name: lwcms-migrate
-description: Migrate an existing PHP website (or a Blogger blog) to an LW CMS site with `lw migrate`, then clean up what the tool cannot convert. Use when asked to convert, port or move an old site to LW CMS, or to fix problems on a freshly migrated site.
+description: Migrate an existing PHP website (or a Blogger blog) to an Pluma CMS site with `lw migrate`, then clean up what the tool cannot convert. Use when asked to convert, port or move an old site to Pluma CMS, or to fix problems on a freshly migrated site.
 ---
 
-# Migrating an old site to LW CMS
+# Migrating an old site to Pluma CMS
 
-`lw migrate <old site> -o <new site>` builds a **new** LW CMS site from an old PHP site. Read the `lwcms` skill for the target format and
+`lw migrate <old site> -o <new site>` builds a **new** Pluma CMS site from an old PHP site. Read the `lwcms` skill for the target format and
 `lwcms-style` for CSS work.
 
 ## Ground rules
