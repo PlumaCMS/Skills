@@ -100,6 +100,8 @@ lw create post "Title" [--collection blog] [--slug] [--date] [--author] [--draft
 lw create collection <id> [--layout blog|docs] [--group-by taxonomy] [--listing list|topics]
                [--taxonomy id[=Title]] [--title] [--description] [--path] [--nav] [--site .]
 lw create term "Label" [--taxonomy category] [--slug] [--site .]
+lw docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [--site .]
+                                        # docs from Markdown; edit the .md, never the generated HTML
 lw validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
 lw serve <site> [port]   lw link <site> <url>   lw build <site> <output>      # run by a registered engine
 lw generate sitemap|robots [--site .]   # only for static hosting; the PHP engine serves both live
