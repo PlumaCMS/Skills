@@ -181,3 +181,15 @@ is provided; mention that to the owner.
 
 `lw validate` passes (or only shows findings that existed before your change, and you said so), you looked at the result in a browser at least once
 for visual work, and the browser console shows no Content-Security-Policy errors.
+
+## Hero templates, term descriptions, 404 and structured data
+
+Read the spec file named before using one of these.
+
+- One hero for many pages: `<lw-title></lw-title>`, `lw-subtitle`, `lw-summary`, `lw-byline` in the hero, and
+  `collections.<id>.articleHero` for articles (`spec/LAYOUT-SPEC.md`, HERO-4 and HERO-5).
+- A term with a description is `{"label": ..., "description": ...}` (`spec/TAXONOMY-SPEC.md`), or
+  `lw create term <label> --description "..."`.
+- The site's own 404 page is `site.notFound` (`spec/ROUTING-SPEC.md`).
+- `site.organization` with `site.social` adds Organization data to the home page (`spec/SEO-SPEC.md`).
+- Accessibility, performance, AI files, conformance and versioning each have a `spec/*-SPEC.md`.
