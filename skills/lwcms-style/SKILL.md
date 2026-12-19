@@ -1,12 +1,12 @@
 ---
 name: lwcms-style
-description: Style or theme an Pluma CMS website with CSS. Use when asked to change how an Pluma CMS site looks (colors, fonts, spacing, layout, header, hero, blog or docs pages, forms, dark mode, mobile), to write custom.css, to override or build a theme, or to fix a visual problem on a site that has site.json and public/assets/theme.
+description: Style or theme a Pluma CMS website with CSS. Use when asked to change how a Pluma CMS site looks (colors, fonts, spacing, layout, header, hero, blog or docs pages, forms, dark mode, mobile), to write custom.css, to override or build a theme, or to fix a visual problem on a site that has site.json and public/assets/theme.
 ---
 
-# Styling an Pluma CMS site
+# Styling a Pluma CMS site
 
 **A theme is CSS. It must not require changes to markup.** The engine writes fixed, standard HTML; you restyle it with the classes in
-`spec/CLASS-SPEC.md` and the tokens in `spec/THEME-SPEC.md` (in the LWCMS spec repository, commonly `~/www/LWCMS`). Read the
+`spec/CLASS-SPEC.md` and the tokens in `spec/THEME-SPEC.md` (in the PlumaSpec repository, commonly `~/www/PlumaSpec`). Read the
 class spec before inventing selectors: it lists every class the engine emits.
 
 ## Where styles go
@@ -79,4 +79,4 @@ To remove a generated element a site does not want, hide it in `custom.css` (`.c
 2. Change tokens first; then component rules; then page-specific rules via `bodyClass`.
 3. Verify in a browser at about 320, 375, 768 and 1300 px wide, light and dark if offered, including: header and menu, a long listing, an article,
    a form, the 404 page. Clear the browser cache or use a fresh profile when CSS seems unchanged.
-4. Check the browser console for Content-Security-Policy messages, and run `lw validate`.
+4. Check the browser console for Content-Security-Policy messages, and run `pluma validate`.
