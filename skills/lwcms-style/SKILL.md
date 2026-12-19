@@ -45,8 +45,8 @@ public/assets/theme/
 - Content: `.container`, `.section` (+`alternate`), `.page-hero` (own markup), `.banner` (engine; `h1`, `.subtitle`, `.lead`, `.meta`).
 - Articles: `.article > .container > .article-header, .article-body, .terms p[data-taxonomy], .back`; byline `p.meta` with `time`, `span.author`,
   `span.updated`.
-- Listings: `.collection > .collection-item (h2, p.meta, p, p.more a)`, `nav.pagination ul li a` (`aria-current`, `span.gap`).
-- Sidebars: `.with-sidebar` (+`trailing`), `aside.sidebar.widgets`, `.widget.recent|.html|.term-list[data-taxonomy]`, `span.count`, `.after`.
+- Listings: `.collection > .collection-item (h2, p.subtitle, p.meta, p, p.more a)`, `nav.pagination ul li a` (`aria-current`, `span.gap`).
+- Sidebars: `.with-sidebar` (+`trailing`), `aside.sidebar.widgets`, `.widget.recent|.html|.term-list[data-taxonomy]` (blog `recent` items end in `span.meta` with the date), `span.count`, `.after`.
 - Docs: `.with-sidebar > .side > nav.sidebar` (`input.filter`, `a.collection-home`, `p` group headings, `ul`), `p.filter-none`, `.pager`,
   `.topics > .topic` (topics listing).
 - Forms (`<lw-form>`): `form.form`, `.field` (+`half`, `checkbox`, `actions`), `.hidden-label`, `.field-error`, `.form-status` (+`error`), `button.button`.
