@@ -193,3 +193,5 @@ Read the spec file named before using one of these.
 - The site's own 404 page is `site.notFound` (`spec/ROUTING-SPEC.md`).
 - `site.organization` with `site.social` adds Organization data to the home page (`spec/SEO-SPEC.md`).
 - Accessibility, performance, AI files, conformance and versioning each have a `spec/*-SPEC.md`.
+- A site that lacks styles for a newer feature has an old theme: run `lw theme update --check`, then without
+  `--check`. It never touches `custom.css`; `--force` is needed to replace edited base files (THM-17 to THM-19).
