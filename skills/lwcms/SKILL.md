@@ -29,7 +29,7 @@ Specs live in the PlumaSpec repository (commonly `~/www/PlumaSpec`, GitHub `Plum
 | Blog and docs collections, topics listing, byline | `spec/COLLECTION-SPEC.md` |
 | Categories, tags, custom taxonomies | `spec/TAXONOMY-SPEC.md` |
 | Header, footer, hero, banner, sections, widgets | `spec/LAYOUT-SPEC.md` |
-| Forms (`lw-form`) | `spec/COMPONENT-SPEC.md` |
+| Forms (`pluma-form`) | `spec/COMPONENT-SPEC.md` |
 | Class names, themes | `spec/CLASS-SPEC.md`, `spec/THEME-SPEC.md` (see the `lwcms-style` skill) |
 | Redirects, sitemap, robots | `spec/ROUTING-SPEC.md`, `spec/SEO-SPEC.md` |
 | Secrets and `.env` | `spec/ENV-SPEC.md`, `spec/SECURITY-SPEC.md` |
@@ -158,11 +158,11 @@ article has no page.
 **Forms** (contact, request-a-demo, ...): define under `components.form.<name>` in `site.json` (`recipient`, `subject`, `submit`, `success`,
 `fields[]` with `name`, `type` text|email|tel|textarea|select|checkbox, `label`, `required`, `placeholder`, `hideLabel`, `width: half`, `options`
 for select, `maxLength`; optional `class`, `inputClass`, `buttonClass` for CSS frameworks, `turnstileSiteKey`). Place it with exactly
-`<lw-form name="contact"></lw-form>`, once per page. Anything else starting `lw-` fails validation. Mail goes by SMTP or the server's mail function,
-configured in `.env`: `LW_MAIL_PROVIDER` (`smtp`|`server`), `LW_MAIL_FROM`, `LW_MAIL_HOST`, `LW_MAIL_PORT`, `LW_MAIL_SECURE` (`tls`|`ssl`|`none`),
-`LW_MAIL_USER`, `LW_MAIL_PASSWORD`; Turnstile: `LW_TURNSTILE_SECRET`. Without them the form shows "not available" and the error log says what
+`<pluma-form name="contact"></pluma-form>`, once per page. Anything else starting `pluma-` fails validation. Mail goes by SMTP or the server's mail function,
+configured in `.env`: `PLUMA_MAIL_PROVIDER` (`smtp`|`server`), `PLUMA_MAIL_FROM`, `PLUMA_MAIL_HOST`, `PLUMA_MAIL_PORT`, `PLUMA_MAIL_SECURE` (`tls`|`ssl`|`none`),
+`PLUMA_MAIL_USER`, `PLUMA_MAIL_PASSWORD`; Turnstile: `PLUMA_TURNSTILE_SECRET`. Without them the form shows "not available" and the error log says what
 is missing. Submissions are not stored; 3 per address per 10 minutes. To test locally run a catch-all SMTP server such as mailpit on port 1025
-with `LW_MAIL_SECURE=none`. The old way of writing a `<form>` in a body sends nothing.
+with `PLUMA_MAIL_SECURE=none`. The old way of writing a `<form>` in a body sends nothing.
 
 **Redirects**: `site.redirects` (old path to new target, 301). A target must resolve; a redirect must not point to another redirect.
 
@@ -173,7 +173,7 @@ is provided; mention that to the owner.
 
 ## Environment and deployment
 
-- `site.url` is the public URL; `LW_SITE_URL` in `.env` overrides it per machine.
+- `site.url` is the public URL; `PLUMA_SITE_URL` in `.env` overrides it per machine.
 - Deployed with the engine's package manager (`composer.json` + committed `composer.lock`, never `vendor/`). Update the engine with
   `composer update plumacms/engine-php`. `pluma build <site> <out>` makes a self-contained copy for hosts without Composer.
 - Only `public/` may be web accessible. New PHP sites ship a root `.htaccess` that denies everything outside it; other servers need the
@@ -189,7 +189,7 @@ for visual work, and the browser console shows no Content-Security-Policy errors
 
 Read the spec file named before using one of these.
 
-- One hero for many pages: `<lw-title></lw-title>`, `lw-subtitle`, `lw-summary`, `lw-byline` in the hero, and
+- One hero for many pages: `<pluma-title></pluma-title>`, `pluma-subtitle`, `pluma-summary`, `pluma-byline` in the hero, and
   `collections.<id>.articleHero` for articles (`spec/LAYOUT-SPEC.md`, HERO-4 and HERO-5).
 - A term with a description is `{"label": ..., "description": ...}` (`spec/TAXONOMY-SPEC.md`), or
   `pluma create term <label> --description "..."`.

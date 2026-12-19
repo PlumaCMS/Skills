@@ -49,7 +49,7 @@ public/assets/theme/
 - Sidebars: `.with-sidebar` (+`trailing`), `aside.sidebar.widgets`, `.widget.recent|.html|.term-list[data-taxonomy]` (blog `recent` items end in `span.meta` with the date), `span.count`, `.after`.
 - Docs: `.with-sidebar > .side > nav.sidebar` (`input.filter`, `a.collection-home`, `p` group headings, `ul`), `p.filter-none`, `.pager`,
   `.topics > .topic` (topics listing).
-- Forms (`<lw-form>`): `form.form`, `.field` (+`half`, `checkbox`, `actions`), `.hidden-label`, `.field-error`, `.form-status` (+`error`), `button.button`.
+- Forms (`<pluma-form>`): `form.form`, `.field` (+`half`, `checkbox`, `actions`), `.hidden-label`, `.field-error`, `.form-status` (+`error`), `button.button`.
   A site on a CSS framework sets `class`, `inputClass`, `buttonClass` on the form in `site.json` rather than restyling.
 - Content classes every theme must style, usable inside bodies: `button` (+`primary`), `card`, `notice` (+`warning`), `columns`, `center`.
 

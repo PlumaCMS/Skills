@@ -40,7 +40,7 @@ old stylesheets (kept so the site keeps its look; a colorless `layout.css` repla
 - `pluma validate` findings: typical ones are images without `alt`, headings that start below `h2` or skip levels, a body that is a full HTML document
   (strip the doctype/head/body), unlisted content files, dates that disagree with the file's folder.
 - **Forms**: the old `<form>` sends nothing here. Define it under `components.form.<name>` and replace the markup with
-  `<lw-form name="x"></lw-form>`. Keep labels (hide them with `hideLabel` and use `placeholder` for the old look) and the old classes through
+  `<pluma-form name="x"></pluma-form>`. Keep labels (hide them with `hideLabel` and use `placeholder` for the old look) and the old classes through
   `class`, `inputClass`, `buttonClass`. Mail settings go in `.env`.
 - **Signup boxes** (Mailchimp and similar) are not built yet; do not leave a dead form. Ask the owner what they want.
 - **Dead links** (`href="#"`), placeholder text, fake statistics and counters: ask, do not invent real content.
