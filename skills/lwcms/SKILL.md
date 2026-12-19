@@ -95,6 +95,7 @@ lw create site <dir> --name N --description D [--url] [--author] [--language] [-
 lw create engine php [--site .] [--no-install]
 lw create page /about/ --title "About" [--nav] [--draft] [--description] [--site .]
 lw create post "Title" [--collection blog] [--slug] [--date] [--author] [--draft] [--order n]
+               [--subtitle x] [--summary x]   # summary is the index excerpt
                [--category x] [--tag x] [--term taxonomy=x] [--new-terms] [--site .]
 lw create collection <id> [--layout blog|docs] [--group-by taxonomy] [--listing list|topics]
                [--taxonomy id[=Title]] [--title] [--description] [--path] [--nav] [--site .]
