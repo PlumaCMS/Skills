@@ -136,7 +136,7 @@ binary is stale: reinstall.
 Active state is derived (`aria-current="page"`); never store it.
 
 **Blog**: `pluma create post`. Articles live in `index.json` keyed by slug, with `published`, optional `author`, `modified`, `terms`,
-`summary`, `image`. The byline shows published, author (else the site author) and "Updated" when `modified` differs from
+`summary`, `image`. The byline shows published, author (else the site author; `url` links the name, `social` adds profile links on the article) and "Updated" when `modified` differs from
 `published`. `modified` is the "updated" date; do not invent another field.
 
 **Docs / knowledge base**:
