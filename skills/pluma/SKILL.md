@@ -193,6 +193,8 @@ Read the spec file named before using one of these.
 
 - One hero for many pages: `<pluma-title></pluma-title>`, `pluma-subtitle`, `pluma-summary`, `pluma-byline` in the hero, and
   `collections.<id>.articleHero` for articles (`spec/LAYOUT-SPEC.md`, HERO-4 and HERO-5).
+- Markdown and JSON versions of pages: `formats` (`["md","json"]`) on the site, a collection or a page entry, nearest
+  wins, `[]` is off; served at the URL plus `.md` or `.json` (`spec/AI-SPEC.md`).
 - A block on every page (notice bar, copyright): `beforeNavBar`, `afterNavBar`, `startMainContent`, `endMainContent`,
   `startFooter`, `endFooter` in `site.json`, each a fragment or list; the same key on a page replaces it
   (`spec/LAYOUT-SPEC.md`, LAY-22 and LAY-23).
