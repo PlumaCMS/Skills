@@ -193,6 +193,9 @@ Read the spec file named before using one of these.
 
 - One hero for many pages: `<pluma-title></pluma-title>`, `pluma-subtitle`, `pluma-summary`, `pluma-byline` in the hero, and
   `collections.<id>.articleHero` for articles (`spec/LAYOUT-SPEC.md`, HERO-4 and HERO-5).
+- A block on every article, such as an author card or CTA: an HTML fragment named in a collection's `beforeArticle` or
+  `afterArticle` (string or list); the same key on one article replaces it. `<pluma-author></pluma-author>` fills in the author
+  (`spec/LAYOUT-SPEC.md`, LAY-19 to LAY-21).
 - A term with a description is `{"label": ..., "description": ...}` (`spec/TAXONOMY-SPEC.md`), or
   `pluma create term <label> --description "..."`.
 - The site's own 404 page is `site.notFound` (`spec/ROUTING-SPEC.md`).
