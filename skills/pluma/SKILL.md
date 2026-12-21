@@ -124,7 +124,7 @@ binary is stale: reinstall.
 | Page body                                                                          | `content/pages/<slug>.html`, listed under `pages` with `source`      |
 | Hero (own markup, exactly one `h1`)                                                | `content/heroes/<slug>.html`, page `hero`                            |
 | Header brand / extra, footer extra, widget bodies                                  | `content/header/`, `content/footer/`, `content/widgets/`             |
-| Collection articles                                                                | `content/<collection>/index.json` (metadata by slug) plus body files |
+| Collection articles                                                                | `content/<collection>/index.json` (metadata by slug) plus body files; a dated article's body is `content/<collection>/YYYY/MM/<slug>.html` (see below) |
 | Images, fonts, files, CSS, JS                                                      | `public/assets/`                                                     |
 | Site's own CSS / JS                                                                | `public/assets/theme/custom.css`, `public/assets/js/custom.js`       |
 | Secrets, per-machine values                                                        | `.env` (see `.env.example`)                                          |
@@ -137,7 +137,10 @@ binary is stale: reinstall.
 **Navigation**: `navigation` in `site.json`: `{ "href": "/about/" }`, optional `label`. A link may target a section: `/#about` (needs a `label`).
 Active state is derived (`aria-current="page"`); never store it.
 
-**Blog**: `pluma create post`. Articles live in `index.json` keyed by slug, with `published`, optional `author`, `modified`, `terms`,
+**Blog**: `pluma create post`. Prefer it to writing files by hand: it puts the body at `content/<collection>/YYYY/MM/<slug>.html`
+by the `published` date (`content/blog/2026/12/my-post.html`, with `source` `2026/12/my-post.html` in `index.json`), and media under
+`public/assets/<collection>/YYYY/MM/`. If you must write an article by hand, use those folders, never the collection's root (ORG-1;
+`pluma validate` warns). Docs articles are ordered, not dated, so they need no date folders. Articles live in `index.json` keyed by slug, with `published`, optional `author`, `modified`, `terms`,
 `summary`, `image`. The byline shows published, author (else the site author; `url` links the name, `social` adds profile links on the article) and "Updated" when `modified` differs from
 `published`. `modified` is the "updated" date; do not invent another field.
 
