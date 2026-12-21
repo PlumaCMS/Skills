@@ -103,7 +103,7 @@ pluma create term "Label" [--taxonomy category] [--slug] [--site .]
 pluma docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [--site .]
                                         # docs from Markdown; edit the .md, never the generated HTML
 pluma validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
-pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output>      # run by a registered engine
+pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output> [--static]      # run by a registered engine; --static writes plain files
 pluma generate sitemap|robots [--site .]   # only for static hosting; the PHP engine serves both live
 pluma migrate ...                          # see the pluma-migrate skill
 ```
@@ -178,6 +178,7 @@ is provided; mention that to the owner.
 - `site.url` is the public URL; `PLUMA_SITE_URL` in `.env` overrides it per machine.
 - Deployed with the engine's package manager (`composer.json` + committed `composer.lock`, never `vendor/`). Update the engine with
   `composer update plumacms/engine-php`. `pluma build <site> <out>` makes a self-contained copy for hosts without Composer.
+  `--static` writes plain HTML, Markdown and JSON files, `_redirects` and `_headers` for a static host (ENGINE-SPEC STA); it refuses a site with a form.
 - Only `public/` may be web accessible. New PHP sites ship a root `.htaccess` that denies everything outside it; other servers need the
   document root pointed at `public/`.
 - Apache needs `mod_rewrite` and `AllowOverride All`.
