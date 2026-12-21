@@ -103,8 +103,10 @@ pluma create term "Label" [--taxonomy category] [--slug] [--site .]
 pluma docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [--site .]
                                         # docs from Markdown; edit the .md, never the generated HTML
 pluma validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
+pluma info [--json] [dir]                  # read-only list of pages, articles (published/scheduled/draft), url, localUrl
+# --json on create, docs sync, theme update, generate and build prints one result on stdout (ok, error, files, changes, notes, warnings, findings)
 pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output> [--static]      # run by a registered engine; --static writes plain files
-pluma generate sitemap|robots [--site .]   # only for static hosting; the PHP engine serves both live
+pluma generate sitemap|robots [--site .]   # only for a host with no engine; the engines serve both, and `build --static` writes them
 pluma migrate ...                          # see the pluma-migrate skill
 ```
 
