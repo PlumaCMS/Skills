@@ -103,6 +103,7 @@ pluma create term "Label" [--taxonomy category] [--slug] [--site .]
 pluma docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [--site .]
                                         # docs from Markdown; edit the .md, never the generated HTML
 pluma validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
+pluma convert --to php|static [--apply] [--remove-engine] [--output dir]   # changes deployment files only, never content; lists the plan unless --apply
 pluma info [--json] [dir]                  # read-only list of pages, articles (published/scheduled/draft), url, localUrl
 # --json on create, docs sync, theme update, generate and build prints one result on stdout (ok, error, files, changes, notes, warnings, findings)
 pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output> [--static]      # run by a registered engine; --static writes plain files
