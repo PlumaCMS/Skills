@@ -3,11 +3,11 @@
 Agent skills for working with [Pluma CMS](https://github.com/PlumaCMS/spec): the flat-file website standard, its `pluma` command line tool and its
 engines. They are written for Claude Code and follow the `SKILL.md` format.
 
-| Skill | Use it to |
-| ----- | --------- |
-| [`lwcms`](skills/lwcms/SKILL.md) | Create and edit pages, posts, collections, docs, terms, widgets, forms; validate, preview, build, deploy |
-| [`pluma-style`](skills/pluma-style/SKILL.md) | Style and theme a site: tokens, `custom.css`, class names, dark mode, responsive, forms |
-| [`pluma-migrate`](skills/pluma-migrate/SKILL.md) | Move an old PHP site to Pluma CMS and clean up what the migrator cannot do |
+| Skill                                            | Use it to                                                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| [`pluma`](skills/pluma/SKILL.md)                 | Create and edit pages, posts, collections, docs, terms, widgets, forms; validate, preview, build, deploy |
+| [`pluma-style`](skills/pluma-style/SKILL.md)     | Style and theme a site: tokens, `custom.css`, class names, dark mode, responsive, forms                  |
+| [`pluma-migrate`](skills/pluma-migrate/SKILL.md) | Move an old PHP site to Pluma CMS and clean up what the migrator cannot do                               |
 
 ## Install
 
@@ -21,7 +21,7 @@ Or link the skills so every project sees them:
 
 ```bash
 mkdir -p ~/.claude/skills
-for s in lwcms pluma-style pluma-migrate; do ln -s /path/to/PlumaSkills/skills/$s ~/.claude/skills/$s; done
+for s in pluma pluma-style pluma-migrate; do ln -s /path/to/PlumaSkills/skills/$s ~/.claude/skills/$s; done
 ```
 
 ## How these relate to the specification
@@ -32,8 +32,8 @@ read more. This follows Pluma CMS's own first rule: a fact is written in one pla
 
 When the specification changes, check these files:
 
-- a new or changed rule an agent could easily break: `lwcms` ("Rules that are easy to break")
-- new commands or flags: `lwcms` ("Commands")
+- a new or changed rule an agent could easily break: `pluma` ("Rules that are easy to break")
+- new commands or flags: `pluma` ("Commands")
 - new classes or theme rules: `pluma-style`
 - a change in what `pluma migrate` does: `pluma-migrate`
 

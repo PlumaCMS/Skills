@@ -5,7 +5,7 @@ description: Migrate an existing PHP website (or a Blogger blog) to a Pluma CMS 
 
 # Migrating an old site to Pluma CMS
 
-`pluma migrate <old site> -o <new site>` builds a **new** Pluma CMS site from an old PHP site. Read the `lwcms` skill for the target format and
+`pluma migrate <old site> -o <new site>` builds a **new** Pluma CMS site from an old PHP site. Read the `pluma` skill for the target format and
 `pluma-style` for CSS work.
 
 ## Ground rules
