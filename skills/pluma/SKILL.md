@@ -46,7 +46,7 @@ Specs live in the PlumaSpec repository (commonly `~/www/PlumaSpec`, GitHub `Plum
    event-handler attributes, server code, or `style=""`. The default Content-Security-Policy blocks inline style and script.
    Put CSS and JS in files listed in `styles` / `scripts`.
 3. **Images need `alt`.** Site files live under `public/assets/` and are referenced as `/assets/...`. Links starting `/`
-   are relative to `site.url`.
+   are relative to the site address.
 4. **Every content file is listed exactly once** and every `source` exists. A page body is either only top-level
    `section`s or none at all, never a mix (LAY-1..3).
 5. **Secrets never go in `site.json`, content, themes or `public/`.** They go in `.env` (never committed; `.env.example` is).
@@ -104,7 +104,7 @@ pluma docs sync <markdown folder> [--collection docs] [--split '##'] [--check] [
                                         # docs from Markdown; edit the .md, never the generated HTML
 pluma validate [--json] [dir]              # exit 0 passed, 1 failed, 2 could not run
 pluma convert --to php|static [--apply] [--remove-engine] [--output dir]   # changes deployment files only, never content; lists the plan unless --apply
-pluma info [--json] [dir]                  # read-only list of pages, articles (published/scheduled/draft), url, localUrl
+pluma info [--json] [dir]                  # read-only list of pages, articles (published/scheduled/draft), url (PLUMA_SITE_URL)
 # --json on create, docs sync, theme update, generate and build prints one result on stdout (ok, error, files, changes, notes, warnings, findings)
 pluma serve <site> [port]   pluma link <site> <url>   pluma build <site> <output> [--static]      # run by a registered engine; --static writes plain files
 pluma generate sitemap|robots [--site .]   # only for a host with no engine; the engines serve both, and `build --static` writes them
@@ -181,7 +181,7 @@ is provided; mention that to the owner.
 
 ## Environment and deployment
 
-- `site.url` is the public URL; `PLUMA_SITE_URL` in `.env` overrides it per machine.
+- The site address is `PLUMA_SITE_URL` in `.env`, never a `url` in `site.json` (so `site.json` is committed and the same everywhere). `pluma create` writes it; a clone needs its own `.env` with that one line. `pluma validate` errors on a `url` in `site.json`.
 - Deployed with the engine's package manager (`composer.json` + committed `composer.lock`, never `vendor/`). Update the engine with
   `composer update plumacms/engine-php`. `pluma build <site> <out>` makes a self-contained copy for hosts without Composer.
   `--static` writes plain HTML, Markdown and JSON files, `_redirects` and `_headers` for a static host (ENGINE-SPEC STA); it refuses a site with a form.
