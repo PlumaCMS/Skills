@@ -46,6 +46,7 @@ public/assets/theme/
 - Articles: `.article > .container > .article-header, .article-body, .terms p[data-taxonomy], .back`; byline `p.meta` with `time`, `span.author`,
   `span.updated`.
 - Listings: `.collection > .collection-item (h2, p.subtitle, p.meta, p, p.more a)`, `nav.pagination ul li a` (`aria-current`, `span.gap`).
+- Footer: `footer.site-footer > .container > .footer-row` (`columns-1` to `columns-6`), each holding `nav[aria-label] > p + ul` for a links block and `.widget` for the rest.
 - Sidebars: `.with-sidebar` (+`trailing`), `aside.sidebar.widgets`, `.widget.recent|.html|.term-list[data-taxonomy]` (blog `recent` items end in `span.meta` with the date), `span.count`, `.after`.
 - Docs: `.with-sidebar > .side > nav.sidebar` (`input.filter`, `a.collection-home`, `p` group headings, `ul`), `p.filter-none`, `.pager`,
   `.topics > .topic` (topics listing).

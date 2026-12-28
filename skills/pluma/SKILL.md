@@ -74,10 +74,9 @@ changes no site.
 
 | Key              | Is                                                                                                                       | Not                |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| `footer`         | A **list** of link groups: `[{ "label": "Company", "links": [{ "href": "/about/" }] }]`                                  | Footer settings    |
+| `footer`         | An **object** of footer blocks in rows: `{ "rows": [{ "columns": 4, "blocks": [{ "type": "links", "label": "Company", "links": [{ "href": "/about/" }] }, { "type": "recent", "collection": "blog" }] }] }`, or one row as `{ "columns": 3, "blocks": [...] }`. A block is `links`, `html`, `recent` or `terms` | A list, or `widgets.footer` |
 | `footerOptions`  | `{ "scrollTop": true, "class": "...", "extra": "content/footer/extra.html" }`                                            |                    |
 | `header`         | `{ "fixed", "brand", "extra", "class", "menuClass", "linkClass", "id" }`                                                 |                    |
-| `widgets.footer` | Widget blocks shown in the footer                                                                                        | `footer`           |
 | `taxonomies`     | Where each term's label is declared, once: `{ "tag": { "title": "Tags", "terms": { "go-to-market": "Go-to-Market" } } }` | The article's list |
 
 A file named in `site.json` must exist. Check `schemas/site.schema.json` before writing a key you are unsure of.
@@ -161,7 +160,7 @@ paginated and its widget areas must be `position: "side"`. A collection's `path`
 article has no page.
 
 **Widgets**: defined once in `site.widgets` by area; a collection's `areas` say where (`side` or `below`, `index` and/or `single`); a page names a
-`sidebar`. Types: `html` (a fragment), `recent`, `terms`. `footer` is reserved.
+`sidebar`. Types: `html` (a fragment), `recent`, `terms`. `footer` is not an area: widgets in the footer are blocks of `site.footer`, mixed with `links` blocks in any order (LAY-25).
 
 **Forms** (contact, request-a-demo, ...): define under `components.form.<name>` in `site.json` (`recipient`, `subject`, `submit`, `success`,
 `fields[]` with `name`, `type` text|email|tel|textarea|select|checkbox, `label`, `required`, `placeholder`, `hideLabel`, `width: half`, `options`
