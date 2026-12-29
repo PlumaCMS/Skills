@@ -160,7 +160,7 @@ paginated and its widget areas must be `position: "side"`. A collection's `path`
 article has no page.
 
 **Widgets**: defined once in `site.widgets` by area; a collection's `areas` say where (`side` or `below`, `index` and/or `single`); a page names a
-`sidebar`. Types: `html` (a fragment), `recent`, `terms`. `footer` is not an area: widgets in the footer are blocks of `site.footer`, mixed with `links` blocks in any order (LAY-25).
+`sidebar`. Types: `html` (a fragment), `recent`, `terms`. `footer` is not an area: widgets in the footer are blocks of `site.footer`, mixed with `links` blocks in any order (LAY-25). A `links` block with `"widget": true` is styled as a widget (`nav.widget.links`, label as `h2`).
 
 **Forms** (contact, request-a-demo, ...): define under `components.form.<name>` in `site.json` (`recipient`, `subject`, `submit`, `success`,
 `fields[]` with `name`, `type` text|email|tel|textarea|select|checkbox, `label`, `required`, `placeholder`, `hideLabel`, `width: half`, `options`
